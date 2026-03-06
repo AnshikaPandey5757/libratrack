@@ -1,6 +1,6 @@
 #include "Book.h"
 #include <stdexcept>
-
+#include <cctype>
 Book::Book(const std::string& isbn,
            const std::string& title,
            const std::string& author,
@@ -17,31 +17,28 @@ Book::Book(const std::string& isbn,
 {}
 
 bool Book::isAvailable() const {
-    return copies_available_ > 0;
+    return copies_available_ >0;
 }
 
 bool Book::validateISBN() const {
-    if (isbn_.length() != 12) return false;
+    if (isbn_.length()!=10 && isbn_.length()!=13) return false;
     for (char c : isbn_) {
         if (!std::isdigit(c)) return false;
     }
     return true;
 }
-
 void Book::decrementCopies() {
+    if (copies_available_ > 0)
     --copies_available_;
 }
-
 void Book::incrementCopies() {
     if (copies_available_ < total_copies_) {
         ++copies_available_;
     }
 }
-
 void Book::setPublicationYear(int year) {
     publication_year_ = year;
 }
-
 std::string Book::getFullTitle() const {
     return author_ + " - " + title_;
 }
